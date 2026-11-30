@@ -1,0 +1,5 @@
+// Public defaults. Personal signing values belong in ignored Local.xcconfig.
+PRODUCT_BUNDLE_IDENTIFIER = com.example.actiiv.watch
+DEVELOPMENT_TEAM =
+
+#include? "Local.xcconfig"

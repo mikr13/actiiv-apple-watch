@@ -1,0 +1,4 @@
+// Copy this file to Local.xcconfig and use values from your Apple Developer account.
+// Local.xcconfig is ignored by Git.
+PRODUCT_BUNDLE_IDENTIFIER = com.example.actiiv.watch
+DEVELOPMENT_TEAM = YOUR_TEAM_ID

@@ -1,0 +1,33 @@
+# Xcode user state and build output
+xcuserdata/
+*.xcuserstate
+DerivedData/
+.derivedData/
+.derivedData*/
+build/
+*.xcarchive
+*.ipa
+*.dSYM
+
+# Local signing and credentials
+Config/Local.xcconfig
+*.mobileprovision
+*.p8
+*.p12
+*.cer
+.env
+.env.*
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# Local QA artifacts
+tmp/
+
+# Local agent workflow files
+AGENTS.md
+skills/
+
+# macOS
+.DS_Store

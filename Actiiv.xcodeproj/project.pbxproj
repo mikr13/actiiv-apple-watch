@@ -1,0 +1,610 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		100000000000000000000001 /* ActiivWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000001 /* ActiivWatchApp.swift */; };
+		100000000000000000000002 /* MotionSample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000002 /* MotionSample.swift */; };
+		100000000000000000000003 /* StretchDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000003 /* StretchDetector.swift */; };
+		100000000000000000000004 /* StretchExercise.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000004 /* StretchExercise.swift */; };
+		100000000000000000000005 /* CompletionRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000005 /* CompletionRecord.swift */; };
+		100000000000000000000006 /* ActiivModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000006 /* ActiivModel.swift */; };
+		100000000000000000000007 /* MotionTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000007 /* MotionTracker.swift */; };
+		100000000000000000000008 /* ReminderScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000008 /* ReminderScheduler.swift */; };
+		100000000000000000000009 /* CompletionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000009 /* CompletionStore.swift */; };
+		10000000000000000000000A /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20000000000000000000000A /* RootView.swift */; };
+		10000000000000000000000B /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20000000000000000000000B /* HomeView.swift */; };
+		10000000000000000000000C /* ActiveStretchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20000000000000000000000C /* ActiveStretchView.swift */; };
+		10000000000000000000000D /* CompletionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20000000000000000000000D /* CompletionView.swift */; };
+		10000000000000000000000E /* DailySchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20000000000000000000000E /* DailySchedule.swift */; };
+		10000000000000000000000F /* RotationRepDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20000000000000000000000F /* RotationRepDetector.swift */; };
+		100000000000000000000010 /* ScheduleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2000000000000000000000F1 /* ScheduleView.swift */; };
+		100000000000000000000020 /* CoreMotion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 200000000000000000000020 /* CoreMotion.framework */; };
+		100000000000000000000021 /* UserNotifications.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 200000000000000000000021 /* UserNotifications.framework */; };
+		A10000000000000000000001 /* ActiivWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000001 /* ActiivWatchApp.swift */; };
+		A10000000000000000000002 /* MotionSample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000002 /* MotionSample.swift */; };
+		A10000000000000000000003 /* StretchDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000003 /* StretchDetector.swift */; };
+		A10000000000000000000004 /* StretchExercise.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000004 /* StretchExercise.swift */; };
+		A10000000000000000000005 /* CompletionRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000005 /* CompletionRecord.swift */; };
+		A10000000000000000000006 /* ActiivModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000006 /* ActiivModel.swift */; };
+		A10000000000000000000007 /* MotionTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000007 /* MotionTracker.swift */; };
+		A10000000000000000000008 /* ReminderScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000008 /* ReminderScheduler.swift */; };
+		A10000000000000000000009 /* CompletionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000009 /* CompletionStore.swift */; };
+		A1000000000000000000000A /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20000000000000000000000A /* RootView.swift */; };
+		A1000000000000000000000B /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20000000000000000000000B /* HomeView.swift */; };
+		A1000000000000000000000C /* ActiveStretchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20000000000000000000000C /* ActiveStretchView.swift */; };
+		A1000000000000000000000D /* CompletionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20000000000000000000000D /* CompletionView.swift */; };
+		A1000000000000000000000E /* DailySchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20000000000000000000000E /* DailySchedule.swift */; };
+		A1000000000000000000000F /* RotationRepDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20000000000000000000000F /* RotationRepDetector.swift */; };
+		A10000000000000000000010 /* ScheduleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2000000000000000000000F1 /* ScheduleView.swift */; };
+		A10000000000000000000011 /* CoreMotion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 200000000000000000000020 /* CoreMotion.framework */; };
+		A10000000000000000000012 /* UserNotifications.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 200000000000000000000021 /* UserNotifications.framework */; };
+		A10000000000000000000013 /* ActiivUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* ActiivUITests.swift */; };
+		B10000000000000000000001 /* ExerciseAnimationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000001 /* ExerciseAnimationView.swift */; };
+		B10000000000000000000002 /* ExerciseAnimationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000001 /* ExerciseAnimationView.swift */; };
+		C10000000000000000000001 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000001 /* AppIcon.icon */; };
+		D10000000000000000000001 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = D20000000000000000000001 /* PrivacyInfo.xcprivacy */; };
+		D10000000000000000000002 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = D20000000000000000000001 /* PrivacyInfo.xcprivacy */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A90000000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 600000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A50000000000000000000001;
+			remoteInfo = "Actiiv Preview";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		200000000000000000000001 /* ActiivWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiivWatchApp.swift; sourceTree = "<group>"; };
+		200000000000000000000002 /* MotionSample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionSample.swift; sourceTree = "<group>"; };
+		200000000000000000000003 /* StretchDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StretchDetector.swift; sourceTree = "<group>"; };
+		200000000000000000000004 /* StretchExercise.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StretchExercise.swift; sourceTree = "<group>"; };
+		200000000000000000000005 /* CompletionRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompletionRecord.swift; sourceTree = "<group>"; };
+		200000000000000000000006 /* ActiivModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiivModel.swift; sourceTree = "<group>"; };
+		200000000000000000000007 /* MotionTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionTracker.swift; sourceTree = "<group>"; };
+		200000000000000000000008 /* ReminderScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderScheduler.swift; sourceTree = "<group>"; };
+		200000000000000000000009 /* CompletionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompletionStore.swift; sourceTree = "<group>"; };
+		20000000000000000000000A /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		20000000000000000000000B /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		20000000000000000000000C /* ActiveStretchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveStretchView.swift; sourceTree = "<group>"; };
+		20000000000000000000000D /* CompletionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompletionView.swift; sourceTree = "<group>"; };
+		20000000000000000000000E /* DailySchedule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailySchedule.swift; sourceTree = "<group>"; };
+		20000000000000000000000F /* RotationRepDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RotationRepDetector.swift; sourceTree = "<group>"; };
+		200000000000000000000010 /* Actiiv.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Actiiv.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		200000000000000000000020 /* CoreMotion.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMotion.framework; path = System/Library/Frameworks/CoreMotion.framework; sourceTree = SDKROOT; };
+		200000000000000000000021 /* UserNotifications.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UserNotifications.framework; path = System/Library/Frameworks/UserNotifications.framework; sourceTree = SDKROOT; };
+		2000000000000000000000F1 /* ScheduleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleView.swift; sourceTree = "<group>"; };
+		A20000000000000000000001 /* Actiiv Preview.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Actiiv Preview.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A20000000000000000000002 /* ActiivUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ActiivUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A20000000000000000000003 /* ActiivUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiivUITests.swift; sourceTree = "<group>"; };
+		B20000000000000000000001 /* ExerciseAnimationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseAnimationView.swift; sourceTree = "<group>"; };
+		C20000000000000000000001 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		D20000000000000000000001 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		E20000000000000000000001 /* Shared.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Shared.xcconfig; sourceTree = "<group>"; };
+		E20000000000000000000002 /* Local.xcconfig.example */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Local.xcconfig.example; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		400000000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				100000000000000000000020 /* CoreMotion.framework in Frameworks */,
+				100000000000000000000021 /* UserNotifications.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A40000000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000011 /* CoreMotion.framework in Frameworks */,
+				A10000000000000000000012 /* UserNotifications.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A40000000000000000000005 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		300000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				E30000000000000000000001 /* Config */,
+				300000000000000000000002 /* ActiivWatchApp */,
+				A30000000000000000000001 /* ActiivUITests */,
+				300000000000000000000007 /* Frameworks */,
+				300000000000000000000008 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		300000000000000000000002 /* ActiivWatchApp */ = {
+			isa = PBXGroup;
+			children = (
+				C20000000000000000000001 /* AppIcon.icon */,
+				D20000000000000000000001 /* PrivacyInfo.xcprivacy */,
+				200000000000000000000001 /* ActiivWatchApp.swift */,
+				300000000000000000000003 /* Core */,
+				300000000000000000000004 /* Models */,
+				300000000000000000000005 /* Services */,
+				300000000000000000000006 /* Views */,
+			);
+			path = ActiivWatchApp;
+			sourceTree = "<group>";
+		};
+		300000000000000000000003 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				200000000000000000000002 /* MotionSample.swift */,
+				200000000000000000000003 /* StretchDetector.swift */,
+				20000000000000000000000E /* DailySchedule.swift */,
+				20000000000000000000000F /* RotationRepDetector.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		300000000000000000000004 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				200000000000000000000004 /* StretchExercise.swift */,
+				200000000000000000000005 /* CompletionRecord.swift */,
+				200000000000000000000006 /* ActiivModel.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		300000000000000000000005 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				200000000000000000000007 /* MotionTracker.swift */,
+				200000000000000000000008 /* ReminderScheduler.swift */,
+				200000000000000000000009 /* CompletionStore.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		300000000000000000000006 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				20000000000000000000000A /* RootView.swift */,
+				20000000000000000000000B /* HomeView.swift */,
+				20000000000000000000000C /* ActiveStretchView.swift */,
+				20000000000000000000000D /* CompletionView.swift */,
+				2000000000000000000000F1 /* ScheduleView.swift */,
+				B20000000000000000000001 /* ExerciseAnimationView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		300000000000000000000007 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				200000000000000000000020 /* CoreMotion.framework */,
+				200000000000000000000021 /* UserNotifications.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		300000000000000000000008 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				200000000000000000000010 /* Actiiv.app */,
+				A20000000000000000000001 /* Actiiv Preview.app */,
+				A20000000000000000000002 /* ActiivUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A30000000000000000000001 /* ActiivUITests */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000003 /* ActiivUITests.swift */,
+			);
+			path = ActiivUITests;
+			sourceTree = "<group>";
+		};
+		E30000000000000000000001 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				E20000000000000000000001 /* Shared.xcconfig */,
+				E20000000000000000000002 /* Local.xcconfig.example */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		500000000000000000000001 /* Actiiv Watch App */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 700000000000000000000002 /* Build configuration list for PBXNativeTarget "Actiiv Watch App" */;
+			buildPhases = (
+				400000000000000000000001 /* Sources */,
+				400000000000000000000002 /* Frameworks */,
+				400000000000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Actiiv Watch App";
+			productName = Actiiv;
+			productReference = 200000000000000000000010 /* Actiiv.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A50000000000000000000001 /* Actiiv Preview */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A70000000000000000000001 /* Build configuration list for PBXNativeTarget "Actiiv Preview" */;
+			buildPhases = (
+				A40000000000000000000001 /* Sources */,
+				A40000000000000000000002 /* Frameworks */,
+				A40000000000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Actiiv Preview";
+			productName = "Actiiv Preview";
+			productReference = A20000000000000000000001 /* Actiiv Preview.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A50000000000000000000002 /* ActiivUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A70000000000000000000002 /* Build configuration list for PBXNativeTarget "ActiivUITests" */;
+			buildPhases = (
+				A40000000000000000000004 /* Sources */,
+				A40000000000000000000005 /* Frameworks */,
+				A40000000000000000000006 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A90000000000000000000002 /* PBXTargetDependency */,
+			);
+			name = ActiivUITests;
+			productName = ActiivUITests;
+			productReference = A20000000000000000000002 /* ActiivUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		600000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2720;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					500000000000000000000001 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					A50000000000000000000001 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					A50000000000000000000002 = {
+						CreatedOnToolsVersion = 27.2;
+						TestTargetID = A50000000000000000000001;
+					};
+				};
+			};
+			buildConfigurationList = 700000000000000000000001 /* Build configuration list for PBXProject "Actiiv" */;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 300000000000000000000001;
+			productRefGroup = 300000000000000000000008 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				500000000000000000000001 /* Actiiv Watch App */,
+				A50000000000000000000001 /* Actiiv Preview */,
+				A50000000000000000000002 /* ActiivUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		400000000000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C10000000000000000000001 /* AppIcon.icon in Resources */,
+				D10000000000000000000001 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A40000000000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D10000000000000000000002 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A40000000000000000000006 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		400000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				100000000000000000000001 /* ActiivWatchApp.swift in Sources */,
+				100000000000000000000002 /* MotionSample.swift in Sources */,
+				100000000000000000000003 /* StretchDetector.swift in Sources */,
+				100000000000000000000004 /* StretchExercise.swift in Sources */,
+				100000000000000000000005 /* CompletionRecord.swift in Sources */,
+				100000000000000000000006 /* ActiivModel.swift in Sources */,
+				100000000000000000000007 /* MotionTracker.swift in Sources */,
+				100000000000000000000008 /* ReminderScheduler.swift in Sources */,
+				100000000000000000000009 /* CompletionStore.swift in Sources */,
+				10000000000000000000000A /* RootView.swift in Sources */,
+				10000000000000000000000B /* HomeView.swift in Sources */,
+				10000000000000000000000C /* ActiveStretchView.swift in Sources */,
+				10000000000000000000000D /* CompletionView.swift in Sources */,
+				10000000000000000000000E /* DailySchedule.swift in Sources */,
+				10000000000000000000000F /* RotationRepDetector.swift in Sources */,
+				100000000000000000000010 /* ScheduleView.swift in Sources */,
+				B10000000000000000000001 /* ExerciseAnimationView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A40000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000001 /* ActiivWatchApp.swift in Sources */,
+				A10000000000000000000002 /* MotionSample.swift in Sources */,
+				A10000000000000000000003 /* StretchDetector.swift in Sources */,
+				A10000000000000000000004 /* StretchExercise.swift in Sources */,
+				A10000000000000000000005 /* CompletionRecord.swift in Sources */,
+				A10000000000000000000006 /* ActiivModel.swift in Sources */,
+				A10000000000000000000007 /* MotionTracker.swift in Sources */,
+				A10000000000000000000008 /* ReminderScheduler.swift in Sources */,
+				A10000000000000000000009 /* CompletionStore.swift in Sources */,
+				A1000000000000000000000A /* RootView.swift in Sources */,
+				A1000000000000000000000B /* HomeView.swift in Sources */,
+				A1000000000000000000000C /* ActiveStretchView.swift in Sources */,
+				A1000000000000000000000D /* CompletionView.swift in Sources */,
+				A1000000000000000000000E /* DailySchedule.swift in Sources */,
+				A1000000000000000000000F /* RotationRepDetector.swift in Sources */,
+				A10000000000000000000010 /* ScheduleView.swift in Sources */,
+				B10000000000000000000002 /* ExerciseAnimationView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A40000000000000000000004 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000013 /* ActiivUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A90000000000000000000002 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A50000000000000000000001 /* Actiiv Preview */;
+			targetProxy = A90000000000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		800000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		800000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		800000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E20000000000000000000001 /* Shared.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Actiiv;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSMotionUsageDescription = "Actiiv uses wrist motion to verify that you completed a stretch.";
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKWatchOnly = YES;
+				MARKETING_VERSION = 0.1;
+				PRODUCT_NAME = Actiiv;
+				SDKROOT = watchos;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		800000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E20000000000000000000001 /* Shared.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Actiiv;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSMotionUsageDescription = "Actiiv uses wrist motion to verify that you completed a stretch.";
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKWatchOnly = YES;
+				MARKETING_VERSION = 0.1;
+				PRODUCT_NAME = Actiiv;
+				SDKROOT = watchos;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		A80000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Actiiv Preview";
+				INFOPLIST_KEY_NSMotionUsageDescription = "Actiiv uses wrist motion to verify that you completed a stretch.";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.actiiv.preview;
+				PRODUCT_NAME = "Actiiv Preview";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A80000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Actiiv Preview";
+				INFOPLIST_KEY_NSMotionUsageDescription = "Actiiv uses wrist motion to verify that you completed a stretch.";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.actiiv.preview;
+				PRODUCT_NAME = "Actiiv Preview";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		A80000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.actiiv.preview.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = "Actiiv Preview";
+			};
+			name = Debug;
+		};
+		A80000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.actiiv.preview.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = "Actiiv Preview";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		700000000000000000000001 /* Build configuration list for PBXProject "Actiiv" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				800000000000000000000001 /* Debug */,
+				800000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		700000000000000000000002 /* Build configuration list for PBXNativeTarget "Actiiv Watch App" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				800000000000000000000003 /* Debug */,
+				800000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A70000000000000000000001 /* Build configuration list for PBXNativeTarget "Actiiv Preview" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A80000000000000000000001 /* Debug */,
+				A80000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A70000000000000000000002 /* Build configuration list for PBXNativeTarget "ActiivUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A80000000000000000000003 /* Debug */,
+				A80000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 600000000000000000000001 /* Project object */;
+}

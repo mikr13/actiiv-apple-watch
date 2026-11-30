@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="orbit" x1="212" y1="238" x2="820" y2="810" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFF4D6"/>
+      <stop offset="0.48" stop-color="#FFD35A"/>
+      <stop offset="1" stop-color="#FF8A3D"/>
+    </linearGradient>
+    <filter id="shadow" x="100" y="100" width="824" height="824" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="24" stdDeviation="22" flood-color="#691D0A" flood-opacity="0.34"/>
+    </filter>
+  </defs>
+  <path d="M770 342C709 231 569 181 440 220C294 264 204 408 236 558C270 716 428 815 585 776C712 745 803 635 807 506"
+        fill="none" stroke="url(#orbit)" stroke-width="110" stroke-linecap="round" filter="url(#shadow)"/>
+</svg>
