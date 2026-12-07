@@ -8,6 +8,9 @@ struct CompletionStore {
         static let nextReminderAt = "actiiv.next-reminder-at"
         static let activeStartHour = "actiiv.active-start-hour"
         static let activeEndHour = "actiiv.active-end-hour"
+        static let attentionModeEnabled = "actiiv.attention-mode-enabled"
+        static let activityGateEnabled = "actiiv.activity-gate-enabled"
+        static let plannedReminderDates = "actiiv.planned-reminder-dates"
     }
 
     private let defaults: UserDefaults
@@ -59,5 +62,26 @@ struct CompletionStore {
             return defaults.integer(forKey: Key.activeEndHour)
         }
         nonmutating set { defaults.set(newValue, forKey: Key.activeEndHour) }
+    }
+
+    var attentionModeEnabled: Bool {
+        get {
+            guard defaults.object(forKey: Key.attentionModeEnabled) != nil else { return true }
+            return defaults.bool(forKey: Key.attentionModeEnabled)
+        }
+        nonmutating set { defaults.set(newValue, forKey: Key.attentionModeEnabled) }
+    }
+
+    var activityGateEnabled: Bool {
+        get {
+            guard defaults.object(forKey: Key.activityGateEnabled) != nil else { return true }
+            return defaults.bool(forKey: Key.activityGateEnabled)
+        }
+        nonmutating set { defaults.set(newValue, forKey: Key.activityGateEnabled) }
+    }
+
+    var plannedReminderDates: [Date] {
+        get { defaults.array(forKey: Key.plannedReminderDates) as? [Date] ?? [] }
+        nonmutating set { defaults.set(newValue, forKey: Key.plannedReminderDates) }
     }
 }

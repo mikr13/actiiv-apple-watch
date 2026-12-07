@@ -65,6 +65,27 @@ final class ActiivUITests: XCTestCase {
         attachScreenshot(named: "exercise-how-to")
     }
 
+    func testShowsSmartReminderSettings() {
+        launch("--ui-test-schedule")
+        app.swipeUp()
+
+        XCTAssertTrue(app.switches["schedule.attention-mode"].waitForExistence(timeout: 2))
+        XCTAssertTrue(app.switches["schedule.activity-gate"].exists)
+        attachScreenshot(named: "smart-reminder-settings")
+    }
+
+    func testSelectsTwoHourReminderInterval() {
+        launch()
+        tap("home.interval")
+
+        let twoHours = app.buttons["120 minutes"]
+        XCTAssertTrue(twoHours.waitForExistence(timeout: 2))
+        twoHours.tap()
+
+        XCTAssertEqual(app.buttons["home.interval"].value as? String, "120 minutes")
+        attachScreenshot(named: "interval-120-minutes")
+    }
+
     private func launch(_ fixture: String? = nil) {
         app.launchArguments = ["--ui-testing"]
         if let fixture {

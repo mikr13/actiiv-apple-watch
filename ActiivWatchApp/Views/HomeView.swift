@@ -79,7 +79,7 @@ private struct IntervalSelectionView: View {
     let onSelect: (Int) -> Void
 
     var body: some View {
-        List([25, 45, 60], id: \.self) { minutes in
+        List([25, 45, 60, 120], id: \.self) { minutes in
             Button {
                 onSelect(minutes)
                 dismiss()

@@ -14,6 +14,12 @@ final class ActiivModel {
     var screen: Screen = .home
     var routineEnabled: Bool
     var intervalMinutes: Int
+    var attentionModeEnabled: Bool {
+        didSet { attentionModeChanged() }
+    }
+    var activityGateEnabled: Bool {
+        didSet { activityGateChanged() }
+    }
     var activeStartHour: Int {
         didSet { scheduleSettingsChanged() }
     }
@@ -33,6 +39,8 @@ final class ActiivModel {
     @ObservationIgnored private let motionTracker: MotionTracker
     @ObservationIgnored private let scheduler: ReminderScheduler
     @ObservationIgnored private let store: CompletionStore
+    @ObservationIgnored private let activityGate: ActivityGate
+    @ObservationIgnored private let hapticCoach: HapticCoach
     @ObservationIgnored private var stretchDetector = StretchDetector()
     @ObservationIgnored private var rotationDetector = RotationRepDetector(targetRepetitions: 5)
     @ObservationIgnored private var isFinishingExercise = false
@@ -50,14 +58,19 @@ final class ActiivModel {
         }
         motionTracker = MotionTracker()
         scheduler = ReminderScheduler()
+        activityGate = ActivityGate()
+        hapticCoach = HapticCoach()
         self.store = store
         routineEnabled = store.routineEnabled
         intervalMinutes = store.intervalMinutes
+        attentionModeEnabled = store.attentionModeEnabled
+        activityGateEnabled = store.activityGateEnabled
         activeStartHour = store.activeStartHour
         activeEndHour = store.activeEndHour
         nextReminderAt = store.nextReminderAt
         completions = store.completions
         hasFinishedInitialization = true
+        publishWidgetStatus()
     }
 
     init(
@@ -67,14 +80,19 @@ final class ActiivModel {
     ) {
         self.motionTracker = motionTracker
         self.scheduler = scheduler
+        activityGate = ActivityGate()
+        hapticCoach = HapticCoach()
         self.store = store
         routineEnabled = store.routineEnabled
         intervalMinutes = store.intervalMinutes
+        attentionModeEnabled = store.attentionModeEnabled
+        activityGateEnabled = store.activityGateEnabled
         activeStartHour = store.activeStartHour
         activeEndHour = store.activeEndHour
         nextReminderAt = store.nextReminderAt
         completions = store.completions
         hasFinishedInitialization = true
+        publishWidgetStatus()
     }
 
     var currentExercise: StretchExercise {
@@ -131,6 +149,12 @@ final class ActiivModel {
         if arguments.contains("--ui-test-schedule") {
             screen = .schedule
         }
+        if arguments.contains("--ui-test-smart-settings") {
+            screen = .schedule
+        }
+        if arguments.contains("--ui-test-interval-120") {
+            intervalMinutes = 120
+        }
         if arguments.contains("--ui-test-completed") {
             screen = .completed
         }
@@ -172,11 +196,13 @@ final class ActiivModel {
 
     func disableRoutine() {
         motionTracker.stop()
-        scheduler.cancel()
+        Task { await scheduler.cancel() }
         routineEnabled = false
         nextReminderAt = nil
         store.routineEnabled = false
         store.nextReminderAt = nil
+        store.plannedReminderDates = []
+        publishWidgetStatus()
         screen = .home
     }
 
@@ -185,6 +211,7 @@ final class ActiivModel {
         completedExerciseIDs = []
         errorMessage = nil
         screen = .active
+        hapticCoach.startCircuit()
         prepareCurrentExercise()
     }
 
@@ -194,6 +221,7 @@ final class ActiivModel {
     }
 
     func retrySensorExercise() {
+        hapticCoach.retry()
         prepareCurrentExercise()
     }
 
@@ -206,7 +234,13 @@ final class ActiivModel {
 
     func cancelCircuit() {
         motionTracker.stop()
+        hapticCoach.cancelCircuit()
         screen = .home
+    }
+
+    func reminderHandledWithoutCircuit() {
+        guard routineEnabled else { return }
+        Task { await scheduleNextReminders() }
     }
 
     func returnHome() {
@@ -280,6 +314,7 @@ final class ActiivModel {
 
         if currentExerciseIndex + 1 < exercises.count {
             currentExerciseIndex += 1
+            hapticCoach.nextExercise()
             prepareCurrentExercise()
         } else {
             finishCircuit()
@@ -288,6 +323,7 @@ final class ActiivModel {
 
     private func finishCircuit() {
         motionTracker.stop()
+        hapticCoach.finishCircuit()
         screen = .completed
         if routineEnabled {
             Task { await scheduleNextReminders() }
@@ -302,16 +338,48 @@ final class ActiivModel {
         Task { await scheduleNextReminders() }
     }
 
+    private func attentionModeChanged() {
+        guard hasFinishedInitialization else { return }
+        store.attentionModeEnabled = attentionModeEnabled
+        guard routineEnabled else { return }
+        Task { await scheduleNextReminders() }
+    }
+
+    private func activityGateChanged() {
+        guard hasFinishedInitialization else { return }
+        store.activityGateEnabled = activityGateEnabled
+    }
+
     private func scheduleNextReminders() async {
-        let dates = schedule.reminderDates(
+        var dates = schedule.reminderDates(
             after: Date(),
             intervalMinutes: intervalMinutes,
-            limit: ReminderScheduler.maximumPendingReminders
+            limit: ReminderPlan.maximumOccurrences
         )
+        if activityGateEnabled {
+            let evidence = await activityGate.recentEvidence()
+            switch ActivityGateDecision.evaluate(evidence) {
+            case .skipActive:
+                dates = Array(dates.dropFirst())
+            case .deferDriving(let minutes):
+                if let first = dates.first {
+                    dates[0] = first.addingTimeInterval(TimeInterval(minutes * 60))
+                }
+            case .remind:
+                break
+            }
+        }
         do {
-            try await scheduler.schedule(at: dates)
+            try await scheduler.schedule(
+                at: dates,
+                schedule: schedule,
+                attentionMode: attentionModeEnabled
+            )
             nextReminderAt = dates.first
             store.nextReminderAt = dates.first
+            store.plannedReminderDates = dates
+            publishWidgetStatus()
+            BackgroundRefreshScheduler.scheduleActivityCheck(before: dates.first)
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -320,5 +388,12 @@ final class ActiivModel {
     private func hourLabel(_ hour: Int) -> String {
         let date = Calendar.current.date(from: DateComponents(hour: hour)) ?? Date()
         return date.formatted(date: .omitted, time: .shortened)
+    }
+
+    private func publishWidgetStatus() {
+        WidgetStatusPublisher.publish(
+            routineEnabled: routineEnabled,
+            nextReminderAt: nextReminderAt
+        )
     }
 }

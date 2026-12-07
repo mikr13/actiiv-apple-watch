@@ -1,5 +1,7 @@
 // Public defaults. Personal signing values belong in ignored Local.xcconfig.
 PRODUCT_BUNDLE_IDENTIFIER = com.example.actiiv.watch
 DEVELOPMENT_TEAM =
+ACTIIV_APP_GROUP = group.com.example.actiiv.watch
+ACTIIV_WIDGET_BUNDLE_IDENTIFIER = com.example.actiiv.watch.widget
 
 #include? "Local.xcconfig"

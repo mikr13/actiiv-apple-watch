@@ -2,3 +2,5 @@
 // Local.xcconfig is ignored by Git.
 PRODUCT_BUNDLE_IDENTIFIER = com.example.actiiv.watch
 DEVELOPMENT_TEAM = YOUR_TEAM_ID
+ACTIIV_APP_GROUP = group.com.example.actiiv.watch
+ACTIIV_WIDGET_BUNDLE_IDENTIFIER = com.example.actiiv.watch.widget

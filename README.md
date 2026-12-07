@@ -6,8 +6,12 @@ Actiiv is designed for people who spend long stretches sitting or standing at a 
 
 ## Highlights
 
-- Configurable movement intervals and quiet hours
-- A rolling queue of local reminders that stays inside the awake window
+- Configurable 25, 45, 60 or 120-minute intervals and quiet hours
+- Time Sensitive prompts with Start, Snooze and Already Active actions
+- Two stronger follow-ups that remain inside the awake window
+- Activity-aware pausing for recent walking, running, cycling, driving or step activity
+- An overdue complication / Smart Stack widget
+- Haptic cues and a self-care extended runtime session during a circuit
 - Native SwiftUI exercise animations with Reduce Motion support
 - Core Motion verification for shoulder circles and overhead reaches
 - Manual confirmation for movements a wrist sensor cannot reliably verify
@@ -62,16 +66,16 @@ swift test
 Personal signing identifiers are deliberately excluded from the repository.
 
 1. Copy `Config/Local.xcconfig.example` to `Config/Local.xcconfig`.
-2. Replace the example bundle identifier and team ID with values from your Apple Developer account.
+2. Replace the example app, widget and app-group identifiers plus the team ID with values from your Apple Developer account. The widget identifier must start with the app identifier.
 3. Pair the iPhone and Watch in Xcode Device Hub.
 4. Enable Developer Mode on both devices.
 5. Keep the Watch unlocked and near its paired iPhone while Xcode prepares and installs the app.
 
-Core Motion behavior must be evaluated on physical hardware; simulator motion is not representative of wrist movement.
+Core Motion behavior, background-refresh timing, haptic feel and complication refresh behavior must be evaluated on physical hardware; the simulator cannot reproduce those reliably.
 
 ## Privacy
 
-Actiiv stores schedule settings and up to 100 completion records in the app's private `UserDefaults` container. Motion samples are processed in memory and are not retained or transmitted. The app contains no networking, analytics, advertising or third-party SDKs.
+Actiiv stores schedule settings and up to 100 completion records locally. Recent motion classification and step totals are processed in memory to decide whether to suppress a reminder; they are not retained or transmitted. The app contains no networking, analytics, advertising or third-party SDKs.
 
 See the [privacy policy](PRIVACY.md) and the bundled privacy manifest for details.
 

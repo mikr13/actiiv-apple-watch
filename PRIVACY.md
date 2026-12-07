@@ -10,10 +10,11 @@ Actiiv does not collect, transmit, sell or share personal data. It contains no a
 
 ## Data stored on the Watch
 
-Actiiv stores the following information only inside its private app container:
+Actiiv stores the following information only inside its private app and app-group containers:
 
 - Reminder interval and awake-hours preferences
 - Whether reminders are enabled
+- Attention-mode and activity-pausing preferences
 - The next scheduled reminder time
 - Up to 100 recent exercise-completion records
 
@@ -21,11 +22,11 @@ This information remains on the device and is removed when the app and its data 
 
 ## Motion information
 
-Actiiv uses Apple Watch motion sensors to recognize supported wrist movements. Motion samples are processed in memory, are not retained as a motion history, and are never transmitted.
+Actiiv uses Apple Watch motion sensors to recognize supported wrist movements and checks recent activity classification and step totals to avoid interrupting you while active or driving. Motion information is processed in memory, is not retained as a motion history, and is never transmitted.
 
 ## Notifications
 
-Movement reminders are scheduled locally through watchOS. Actiiv does not use a remote notification server.
+Movement reminders, including Time Sensitive follow-ups, are scheduled locally through watchOS. Actiiv does not use a remote notification server.
 
 ## Questions
 

@@ -54,6 +54,12 @@ final class DailyScheduleTests: XCTestCase {
         XCTAssertEqual(reminders.map { calendar.component(.hour, from: $0) }, [11, 9, 10, 11])
     }
 
+    func testTwoHourIntervalIsSupported() {
+        let schedule = DailySchedule(startHour: 9, endHour: 21)
+        let next = schedule.nextReminder(after: date(hour: 10), intervalMinutes: 120, calendar: calendar)
+        XCTAssertEqual(calendar.component(.hour, from: next), 12)
+    }
+
     func testEveryQueuedReminderIsInsideActiveWindow() {
         let schedule = DailySchedule(startHour: 9, endHour: 21)
         let reminders = schedule.reminderDates(
